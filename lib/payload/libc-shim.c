@@ -301,6 +301,11 @@ frida_libc_shim_init (void)
   if (frida_libc_shim_initialized)
     return;
 
+#ifdef HAVE_OHOS
+  /* Module discovery happens before Gadget can read its configuration. */
+  gum_process_set_code_signing_policy (GUM_CODE_SIGNING_REQUIRED);
+#endif
+
   gum_init_embedded ();
 
   f0 = NULL;

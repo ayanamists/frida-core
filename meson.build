@@ -306,7 +306,7 @@ foreach h : headers
   endif
 endforeach
 
-if host_os == 'linux'
+if host_os in ['linux', 'ohos']
   glibc_src = '''
 #include <features.h>
 

@@ -395,6 +395,10 @@ namespace Frida.Gadget {
 			config = (config_data != null)
 				? parse_config (config_data)
 				: load_config (location);
+#if OHOS
+			if (config.code_signing != Gum.CodeSigningPolicy.REQUIRED)
+				throw new Error.NOT_SUPPORTED ("OHOS Gadget currently requires code_signing=required");
+#endif
 		} catch (Error e) {
 			log_warning (e.message);
 			return;
@@ -657,6 +661,10 @@ namespace Frida.Gadget {
 			return new Config ();
 
 		string? config_path = null;
+#if OHOS
+		// App libraries are installed read-only, separately from writable resources.
+		config_path = GLib.Environment.get_variable ("FRIDA_GADGET_CONFIG");
+#endif
 #if DARWIN
 		string? resource_dir = try_derive_framework_resource_dir_from_module_path (gadget_path);
 		if (resource_dir != null)
